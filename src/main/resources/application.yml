@@ -1,0 +1,41 @@
+spring:
+  jpa:
+    database: postgresql
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost/system_hospital
+    username: postgres
+    password: AQUI_VA_LA_CLAVE_DE_TU_BD
+
+  banner:
+    location: clinicflow.txt
+
+  mail:
+    default-encoding: UTF-8
+    host: smtp.gmail.com
+    username: AQUI_VA_TU_CUENTA_DE_GMAIL
+    password: AQUI_VA_LA_CLAVE_DE_APLICACION_DE_GMAIL
+    port: 587
+    protocol: smtp
+    test-connection: false
+    properties:
+      mail:
+        ssl:
+          enable: true
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+patient:
+  controller:
+    path: /patients
+
+jwt:
+  secret: AQUI_VA_TU_CLAVE_JWT
