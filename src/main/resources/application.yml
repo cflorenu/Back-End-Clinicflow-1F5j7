@@ -1,4 +1,7 @@
 spring:
+  config:
+    import: optional:file:.env[.properties] #claves locales, ver .env.example
+
   jpa:
     database: postgresql
     show-sql: false
@@ -10,7 +13,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost/system_hospital
     username: postgres
-    password: AQUI_VA_LA_CLAVE_DE_TU_BD
+    password: ${DB_PASSWORD}
 
   banner:
     location: clinicflow.txt
@@ -18,8 +21,8 @@ spring:
   mail:
     default-encoding: UTF-8
     host: smtp.gmail.com
-    username: AQUI_VA_TU_CUENTA_DE_GMAIL
-    password: AQUI_VA_LA_CLAVE_DE_APLICACION_DE_GMAIL
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
     port: 587
     protocol: smtp
     test-connection: false
@@ -38,4 +41,9 @@ patient:
     path: /patients
 
 jwt:
-  secret: AQUI_VA_TU_CLAVE_JWT
+  secret: ${JWT_SECRET}
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}

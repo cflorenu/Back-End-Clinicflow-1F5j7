@@ -1,6 +1,9 @@
 package com.flowired.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -49,6 +52,21 @@ public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
                 .property("extra2", 32)
                 .build();
     }*/
+
+    //Login fallido
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<CustomErrorResponse> handleAuthenticationException(AuthenticationException ex, WebRequest request){
+        String msg = ex instanceof DisabledException ? "Usuario deshabilitado" : "Usuario o contraseña incorrectos";
+        CustomErrorResponse err = new CustomErrorResponse(LocalDateTime.now(), msg, request.getDescription(false));
+        return new ResponseEntity<>(err, HttpStatus.UNAUTHORIZED);
+    }
+
+    //Por ejemplo, eliminar un paciente que tiene signos o consultas
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<CustomErrorResponse> handleDataIntegrityViolationException(DataIntegrityViolationException ex, WebRequest request){
+        CustomErrorResponse err = new CustomErrorResponse(LocalDateTime.now(), "Datos no válidos o el registro está siendo usado por otro", request.getDescription(false));
+        return new ResponseEntity<>(err, HttpStatus.CONFLICT);
+    }
 
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {

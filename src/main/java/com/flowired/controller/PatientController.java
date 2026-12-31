@@ -57,12 +57,12 @@ public class PatientController {
     }*/
 
     @PostMapping
-    public ResponseEntity<Void> save(@Valid @RequestBody PatientDTO dto) throws Exception{
+    public ResponseEntity<PatientDTO> save(@Valid @RequestBody PatientDTO dto) throws Exception{
         Patient obj = service.save(convertToEntity(dto));
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(obj.getIdPatient()).toUri();
 
-        return ResponseEntity.created(location).build();
+        return ResponseEntity.created(location).body(convertToDto(obj));
         //return new ResponseEntity<>(obj, HttpStatus.CREATED);
     }
 
