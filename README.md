@@ -17,10 +17,3 @@ API REST con Spring Boot 3.2, Java 17 o superior, PostgreSQL y JWT.
 4. Cargar los datos: `scripts.sql` si la base es nueva, o `scripts-signos.sql` si ya tenía usuarios y menús.
 
 La API queda en `http://localhost:8080`.
-
-## Usuarios de prueba
-
-| Usuario | Clave | Roles |
-|---|---|---|
-| mitotest21@gmail.com | 123 | ADMIN, DBA |
-| mitocode21@gmail.com | 123 | USER (sin acceso a Signos Vitales) |
